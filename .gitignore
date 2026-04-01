@@ -18,3 +18,9 @@ logs/
 *~
 .env
 .python-version
+
+# Docker
+.docker/
+
+# Claude
+CLAUDE.md

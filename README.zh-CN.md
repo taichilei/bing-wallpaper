@@ -1,4 +1,8 @@
 # bing-wallpaper
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
+
 - 每日自动抓取必应（Bing）首页壁纸
 - 保存图片与元数据，按日期归档
 - 支持命令行列出已收集壁纸，及单次抓取
@@ -95,6 +99,35 @@ data/metadata.json 中每条记录包含日期、标题、描述、版权、图�
 - 修改每日执行时间：编辑 src/config.py 中的 SCHEDULE_HOUR/SCHEDULE_MINUTE。
 - 若需调整抓取张数（默认 8），编辑 src/scheduler.py 内 fetch_and_save_wallpapers 的参数。
 - 默认使用 Bing 中国站接口与图片前缀（https://cn.bing.com），可在 src/config.py 调整。
+
+## Docker 部署
+
+### 快速开始
+
+```bash
+# 启动容器
+docker-compose up -d
+
+# 查看日志
+docker-compose logs -f
+
+# 停止容器
+docker-compose down
+```
+
+### 单次抓取
+
+```bash
+docker-compose run --rm bing-wallpaper python main.py --run-once
+```
+
+### 列出壁纸
+
+```bash
+docker-compose run --rm bing-wallpaper python main.py --list
+```
+
+数据和日志会持久化到宿主机的 `./data` 和 `./logs` 目录。
 
 ## 常见问题
 - 重复下载：已存在同日期记录时自动跳过，避免冗余。

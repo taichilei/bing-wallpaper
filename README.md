@@ -1,5 +1,8 @@
 # bing-wallpaper
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
+
 - Automatically fetches Bing homepage wallpapers daily
 - Saves images and metadata, archived by date
 - Provides a CLI to list collected wallpapers and perform one-off fetches
@@ -99,6 +102,35 @@ Each record in `data/metadata.json` includes date, title, description, copyright
 - Change the daily run time: edit `SCHEDULE_HOUR`/`SCHEDULE_MINUTE` in [config.py](file:///Users/taichilei/Documents/Projects/bing-wallpaper/src/config.py).
 - To adjust the number of fetched wallpapers (default 8), tweak the parameter in `fetch_and_save_wallpapers` within [scheduler.py](file:///Users/taichilei/Documents/Projects/bing-wallpaper/src/scheduler.py).
 - The app uses Bing China endpoints and image base URL by default (`https://cn.bing.com`); you can modify them in [config.py](file:///Users/taichilei/Documents/Projects/bing-wallpaper/src/config.py).
+
+## Docker Deployment
+
+### Quick Start
+
+```bash
+# Start the container
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop the container
+docker-compose down
+```
+
+### One-time Fetch
+
+```bash
+docker-compose run --rm bing-wallpaper python main.py --run-once
+```
+
+### List Wallpapers
+
+```bash
+docker-compose run --rm bing-wallpaper python main.py --list
+```
+
+Data and logs are persisted to `./data` and `./logs` on your host machine.
 
 ## FAQ
 - Duplicate downloads: dates already present are automatically skipped to prevent redundancy.
